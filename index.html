@@ -429,7 +429,7 @@
 
             <div class="grid4" style="margin-bottom:22px"><div class="card stat"><div><p>Current Courses</p><h3>4</h3></div><div class="stat-icon">📘</div></div><div class="card stat"><div><p>Current Students</p><h3>363</h3></div><div class="stat-icon" style="background:var(--green-soft);color:var(--green)">👥</div></div><div class="card stat"><div><p>Needs Grading</p><h3>22</h3></div><div class="stat-icon" style="background:var(--amber-soft);color:#b45309">✍</div></div><div class="card stat"><div><p>Avg. Attendance</p><h3>80%</h3></div><div class="stat-icon" style="background:var(--purple-soft);color:var(--purple)">↗</div></div></div>
 
-            <div class="two" style="margin-bottom:22px"><div class="card"><div class="card-head"><h3>Today's Teaching Plan</h3><a data-page-link="calendar" style="cursor:pointer;color:var(--brand)">View Calendar</a></div><div class="item"><div class="item-left"><div class="mini">📍</div><div><div class="title">Operating Systems Lecture</div><div class="small">CSC 401 • 10:00 AM • Attendance ready</div></div></div><button class="soft" data-open-course="attendance" type="button">Start Attendance</button></div><div class="item"><div class="item-left"><div class="mini">🧪</div><div><div class="title">In-class Quiz</div><div class="small">CSC 401 • 11:20 AM • Location required</div></div></div><button class="ghost" data-modal="assessmentModal" type="button">Review</button></div></div><div class="card"><div class="card-head"><h3>Action Needed</h3><a data-page-link="examprep" style="cursor:pointer;color:var(--brand)">Exam prep</a></div><div id="courseSetupMount"></div><div id="materialAlertMount"></div><div class="item"><div><div class="title">22 submissions need grading</div><div class="small">Assignment 3: Memory Management</div></div><button class="ghost" data-modal="submissionModal" type="button">Grade</button></div><div class="item"><div><div class="title">1 scheduled announcement</div><div class="small">Publishes tomorrow by 9:00 AM</div></div><button class="ghost" data-page-link="announcements" type="button">Manage</button></div></div></div>
+            <div class="two" style="margin-bottom:22px"><div class="card"><div class="card-head"><h3>Today's Teaching Plan</h3><a data-page-link="calendar" style="cursor:pointer;color:var(--brand)">View Calendar</a></div><div class="item"><div class="item-left"><div class="mini">📍</div><div><div class="title">Operating Systems Lecture</div><div class="small">CSC 401 • 10:00 AM • Attendance ready</div></div></div><button class="soft" data-open-course="attendance" type="button">Start Attendance</button></div><div class="item"><div class="item-left"><div class="mini">🧪</div><div><div class="title">In-class Quiz</div><div class="small">CSC 401 • 11:20 AM • Location required</div></div></div><button class="ghost" data-modal="assessmentModal" type="button">Review</button></div></div><div class="card"><div class="card-head"><h3>Action Needed</h3><a data-page-link="examprep" style="cursor:pointer;color:var(--brand)">Exam prep</a></div><div id="closureMount"></div><div id="courseSetupMount"></div><div id="materialAlertMount"></div><div class="item"><div><div class="title">22 submissions need grading</div><div class="small">Assignment 3: Memory Management</div></div><button class="ghost" data-modal="submissionModal" type="button">Grade</button></div><div class="item"><div><div class="title">1 scheduled announcement</div><div class="small">Publishes tomorrow by 9:00 AM</div></div><button class="ghost" data-page-link="announcements" type="button">Manage</button></div></div></div>
 
             <div id="dashExamMount"></div>
 
@@ -544,6 +544,7 @@
             <button class="tag blue" onclick="setDashboardState('returning')" style="cursor:pointer" type="button">Returning lecturer</button>
             <button class="tag" onclick="setDashboardState('new')" style="cursor:pointer" type="button">First-time / empty state</button>
             <button class="tag amber" onclick="demoSemesterEnding()" style="cursor:pointer" type="button">Demo: semester ending soon</button>
+            <button class="tag amber" onclick="demoIncomingClosure()" style="cursor:pointer" type="button">Demo: co-lecturer closure request</button>
             <button class="tag amber" onclick="demoAddCourse()" style="cursor:pointer" type="button">Demo: add a new course</button>
             <button class="tag amber" onclick="resetMaterialAlerts()" style="cursor:pointer" type="button">Reset: material requests</button>
           </div>
@@ -1285,7 +1286,7 @@
       <div id="courseDetailsReview" class="hidden" style="border:1.5px solid var(--brand);background:var(--brand-soft);border-radius:14px;padding:14px 16px;margin-bottom:6px">
         <div class="small" style="font-weight:800;margin-bottom:8px" id="rvHeading">Review</div>
         <div id="rvList"></div>
-        <div class="form-grid" style="margin-top:12px"><div><label>Academic year</label><select id="pickYear"><option>2025/2026</option><option>2026/2027</option></select></div><div><label>Semester</label><select id="pickSem"><option>1st Semester</option><option>2nd Semester</option></select></div></div>
+        <div class="form-grid" style="margin-top:12px"><div><label>Academic year</label><select id="pickYear" onchange="renderDeptList()"><option>2025/2026</option><option>2026/2027</option></select></div><div><label>Semester</label><select id="pickSem" onchange="renderDeptList()"><option>1st Semester</option><option>2nd Semester</option></select></div></div>
         <div class="form-row" style="margin:12px 0 0"><label>When does this semester end? <span class="small" style="font-weight:600">(optional)</span></label><input type="date" id="pickEndDate"><div class="small" style="margin-top:6px">Applies to the selected courses. Helps us remind you to archive them when the semester finishes.</div></div>
       </div>
       <button class="btn hidden" id="courseConfirmPick" style="margin-top:12px" onclick="confirmAddCourse()" type="button">Add course</button>
@@ -1857,7 +1858,7 @@
         return `<article class="course-card" style="cursor:pointer;border:1.5px solid ${complete?'var(--line)':'var(--brand)'}" onclick="openCourseSetup('${c.code}')">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
             <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${c.code}</span>${complete ? '<span class="tag green">Active</span>' : '<span class="tag amber">New · Setup needed</span>'}</div>
-            <span class="tag blue" style="font-size:11px">2025/2026 · S1</span>
+            <span class="tag blue" style="font-size:11px">${c.year} · S${c.sem[0]}</span>
           </div>
           <h3>${c.name}</h3>
           <div class="course-meta"><span>👥 0 students</span><span>📅 0 attendance sessions</span></div>
@@ -2190,17 +2191,16 @@
       one('#courseEndDate').value=courseEnds[c.code]||''; one('#courseYear').value=c.year; one('#courseDept').value=c.dept; one('#courseSemester').value=c.sem; one('#courseDesc').value=c.desc;
     }
     // Courses the lecturer already has (active ones, or a new-course checklist) can't be added twice. Archived courses become available again.
-    function activeCourseCodes(){
-      return [...ES_COURSES.filter(c=>!_es.archived.includes(c.code)).map(c=>c.code), ...setupCourses.map(c=>c.code)];
-    }
+    // A course is "already yours" only for the same offering: same code + academic year + semester (programme/group is the lecturer's current context).
+    const ownedOffering = (code, year, sem) => ES_COURSES.some(c => c.code===code && c.year===year && c.sem===sem) || setupCourses.some(c => c.code===code && c.year===year && c.sem===sem);
     function renderDeptList(){
       const q = (one('#deptCourseSearch')?.value||'').trim().toLowerCase();
-      const have = activeCourseCodes();
+      const yr = one('#pickYear')?.value || '2025/2026', sm = one('#pickSem')?.value || '1st Semester';
       const prev = c => _es.archived.includes(c.code);   // taught last semester
       const list = Object.entries(DEPT_COURSES).filter(([k,c]) => !q || (c.title+' '+c.code).toLowerCase().includes(q)).sort((a,b)=>prev(b[1])-prev(a[1]));
       one('#deptCourseList').innerHTML = list.length ? list.map(([k,c]) => {
-        const owned = have.includes(c.code), on = _picked.includes(k);
-        return `<label style="display:flex;gap:12px;align-items:flex-start;margin:0;padding:11px 13px;border:1.5px solid ${on?'var(--brand)':'var(--line)'};background:${on?'var(--brand-soft)':'#fff'};border-radius:12px;cursor:${owned?'default':'pointer'};${owned?'opacity:.55':''}"><input type="checkbox" style="width:auto;margin-top:3px" ${on?'checked':''} ${owned?'disabled':''} onchange="togglePick('${k}',this.checked)"><span><span style="font-weight:850">${c.code} · ${c.title}</span><br><span class="small">${c.units} units · ${c.dept}${owned?' · Already in your courses':''}</span>${prev(c)?' <span class="tag green" style="padding:2px 8px;font-size:11px">Taught last semester · outline &amp; resources carry over</span>':''}</span></label>`;
+        const owned = ownedOffering(c.code, yr, sm), on = _picked.includes(k);
+        return `<label style="display:flex;gap:12px;align-items:flex-start;margin:0;padding:11px 13px;border:1.5px solid ${on?'var(--brand)':'var(--line)'};background:${on?'var(--brand-soft)':'#fff'};border-radius:12px;cursor:${owned?'default':'pointer'};${owned?'opacity:.55':''}"><input type="checkbox" style="width:auto;margin-top:3px" ${on?'checked':''} ${owned?'disabled':''} onchange="togglePick('${k}',this.checked)"><span><span style="font-weight:850">${c.code} · ${c.title}</span><br><span class="small">${c.units} units · ${c.dept}${owned?' · You already have this offering ('+sm+' '+yr+')':''}</span>${prev(c)?' <span class="tag green" style="padding:2px 8px;font-size:11px">Taught last semester · outline &amp; resources carry over</span>':''}</span></label>`;
       }).join('') : '<div class="small" style="padding:10px">No matching courses. You can enter a new record below.</div>';
       renderPickReview();
     }
@@ -2215,13 +2215,13 @@
       one('#courseConfirmPick').classList.toggle('hidden', !n);
       one('#courseConfirmPick').textContent = n>1 ? 'Add '+n+' courses' : 'Add course';
       one('#rvHeading').textContent = n>1 ? 'Review '+n+' selected courses' : 'Review course details';
-      one('#rvList').innerHTML = _picked.map(k=>{ const c=DEPT_COURSES[k]; return `<div style="padding:8px 0;border-top:1px solid #bfdbfe"><div style="font-weight:850">${c.code} · ${c.title}</div><div class="small">${c.units} units · ${c.dept}</div></div>`; }).join('');
+      one('#rvList').innerHTML = _picked.map(k=>{ const c=DEPT_COURSES[k]; return `<div style="padding:8px 0;border-top:1px solid #bfdbfe"><div style="font-weight:850">${c.code} · ${c.title}</div><div class="small">${c.units} units · ${c.dept} · ${one('#pickSem').value} ${one('#pickYear').value}</div></div>`; }).join('');
     }
     function confirmAddCourse(){
       if(_courseMode==='pick'){
         const picks = _picked.map(k=>DEPT_COURSES[k]); if(!picks.length) return;
         const end = one('#pickEndDate').value;
-        picks.forEach(c => { if(end) courseEnds[c.code] = end; addCourseSetup(c.code, c.title, _es.archived.includes(c.code) ? {outline:true, resource:true} : undefined); });
+        picks.forEach(c => { if(end) courseEnds[c.code] = end; addCourseSetup(c.code, c.title, _es.archived.includes(c.code) ? {outline:true, resource:true} : undefined, {year:one('#pickYear').value, sem:one('#pickSem').value}); });
         showToast(picks.length>1 ? picks.length+' courses added to your teaching list' : 'Course added to current teaching list');
         return;
       }
@@ -2232,65 +2232,137 @@
       const code = one('#courseCode').value.trim(), title = one('#courseTitle').value.trim();
       if(one('#courseEndDate').value) courseEnds[code] = one('#courseEndDate').value;
       if(_courseMode==='edit'){ showToast('Course updated'); return; }
-      addCourseSetup(code, title);
+      addCourseSetup(code, title, undefined, {year:one('#courseYear').value, sem:one('#courseSemester').value});
       one('#anotherTitle').textContent = code+' · '+title+' added';
       setCourseModal('added');
     }
     // ===== End semester flow: one screen (what happens, courses, one button), then a short confirmation =====
     // Ending a semester is the signal ("semester_ended") that starts the follow-up emails. Archived semesters stay viewable (read-only) under Past semesters.
     const ES_SEMESTER = '1st Semester 2025/2026';
-    const ES_COURSES = [
-      { code:'CSC 401', name:'Operating Systems in Computing Technology', program:'Full-time · Group A', issues:[{text:'3 of 5 syllabus topics not ticked off', action:"openCourse('overview')", label:'Syllabus tracker'},{text:'22 submissions not graded', action:"openModal('submissionModal')", label:'Grade'},{text:'1 scheduled announcement still to publish', action:"showPage('announcements')", label:'Review'}] },
-      { code:'CSC 305', name:'Database Systems and Management', program:'Full-time · Group A', issues:[{text:'4 of 7 syllabus topics not ticked off', action:"openCourse('overview')", label:'Syllabus tracker'}] },
-      { code:'CSC 202', name:'Computer Programming II', program:'Full-time · Group A', issues:[] }
+    const ES_COURSES = [   // one entry per offering: course + session + semester + programme/group, with the other lecturers on it
+      { code:'CSC 401', name:'Operating Systems in Computing Technology', program:'Full-time · Group A', year:'2025/2026', sem:'1st Semester', students:145, coLecturers:['Dr. Okafor'], issues:[{text:'3 of 5 syllabus topics not ticked off', action:"openCourse('overview')", label:'Syllabus tracker'},{text:'22 submissions not graded', action:"openModal('submissionModal')", label:'Grade', block:true},{text:'1 scheduled announcement still to publish', action:"showPage('announcements')", label:'Review'}] },
+      { code:'CSC 305', name:'Database Systems and Management', program:'Full-time · Group A', year:'2025/2026', sem:'1st Semester', students:98, coLecturers:['Dr. Bello','Dr. Eze'], issues:[{text:'4 of 7 syllabus topics not ticked off', action:"openCourse('overview')", label:'Syllabus tracker'}] },
+      { code:'CSC 202', name:'Computer Programming II', program:'Full-time · Group A', year:'2025/2026', sem:'1st Semester', students:76, coLecturers:[], issues:[] }
     ];
-    let _es = { codes:[], step:1, archived:[], open:[] };
+    let _es = { codes:[], step:1, archived:[], open:[], mode:{}, result:[] };
     const courseEnds = {};      // code -> expected end date (optional, from add-course)
     const semesterEvents = [];  // one record per course when a semester is ended: this is the data the follow-up emails read
     const fmtDate = iso => new Date(iso+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
     const todayISO = () => new Date().toISOString().slice(0,10);
+    // ===== Course lifecycle: finish my teaching · request shared closure · approve/reject =====
+    // Personal archive ("Finish my teaching") only affects the lecturer's own record. Shared closure ends the offering for everyone and needs every other active lecturer to approve.
+    // A sole lecturer ends the course directly. Pending work blocks shared closure but never the personal archive.
+    const _life = {};   // code -> { status: active | finished | pending | closed | rejected, approvers, history }
+    const lifeOf = code => _life[code] || (_life[code] = { status:'active', history:[] });
+    const endable = c => ['active','rejected'].includes(lifeOf(c.code).status);
+    const syncArchived = () => { _es.archived = ES_COURSES.filter(c => ['finished','closed'].includes(lifeOf(c.code).status)).map(c => c.code); };
+    const modeOf = c => c.coLecturers.length ? (_es.mode[c.code] || 'mine') : 'all';
+    const joinNames = a => a.length < 2 ? a.join('') : a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+    let incoming = [];  // closure requests from other lecturers waiting for this lecturer's decision
     function openEndSemester(code){
-      _es = { codes: code ? [code] : ES_COURSES.filter(c=>!_es.archived.includes(c.code)).map(c=>c.code), step:1, archived:_es.archived, scoped:!!code, open:[] };
-      if(!_es.codes.length){ showToast('All your courses are already archived'); return; }
+      const list = ES_COURSES.filter(endable);
+      const codes = code ? [code].filter(x => list.some(c => c.code === x)) : list.map(c => c.code);
+      _es = { codes, step:1, archived:_es.archived, scoped:!!code, open:[], mode:{}, result:[] };
+      if (!codes.length) { showToast(code ? 'This course is already ended, or has a closure request waiting for approval' : 'You have no courses to end right now'); return; }
       renderEndSemester(); openModal('endSemesterModal');
     }
     function esToggle(code, on){ _es.codes = on ? [...new Set([..._es.codes, code])] : _es.codes.filter(c=>c!==code); renderEndSemester(); }
     function esExpand(code){ _es.open = _es.open.includes(code) ? _es.open.filter(c=>c!==code) : [..._es.open, code]; renderEndSemester(); }
-    // One screen: what happens + the courses (unfinished items tucked away) + one button. Warnings never block.
+    function esMode(code, m){ _es.mode[code] = m; renderEndSemester(); }
     function renderEndSemester(){
       const body = one('#endSemBody');
-      const sel = ES_COURSES.filter(c=>_es.codes.includes(c.code));
-      if(_es.step===2){
-        one('#endSemTitle').textContent = 'Semester ended';
-        body.innerHTML = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><span style="font-size:22px">✅</span><div><div class="title">${sel.map(c=>c.code).join(', ')} archived</div><div class="small">Find ${sel.length>1?'them':'it'} any time under Past semesters.</div></div></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" onclick="openModal('courseModal')">Add next semester's courses</button><button class="ghost" type="button" onclick="closeModals()">Not now</button></div>`;
+      if (_es.step === 2) {
+        one('#endSemTitle').textContent = 'Done';
+        const any = _es.result.some(r => r.kind !== 'pending');
+        body.innerHTML = _es.result.map(r => `<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-size:18px">${r.kind==='pending'?'⏳':'✅'}</span><div><div class="title">${r.code} · ${r.title}</div><div class="small">${r.text}</div></div></div>`).join('')
+          + `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">${any ? `<button class="btn" type="button" onclick="openModal('courseModal')">Add next semester's courses</button>` : ''}<button class="${any?'ghost':'btn'}" type="button" onclick="closeModals()">${any?'Not now':'Done'}</button></div>`;
         return;
       }
       one('#endSemTitle').textContent = 'End '+ES_SEMESTER+'?';
-      const rows = ES_COURSES.filter(c=>!_es.archived.includes(c.code) && (!_es.scoped || c.code===_es.codes[0])).map(c=>{
-        const on = _es.codes.includes(c.code), open = _es.open.includes(c.code), n = c.issues.length;
+      const sel = ES_COURSES.filter(c => _es.codes.includes(c.code) && endable(c));
+      const blocked = sel.some(c => modeOf(c) === 'all' && c.issues.some(i => i.block));
+      const rows = ES_COURSES.filter(c => endable(c) && (!_es.scoped || c.code === _es.codes[0])).map(c => {
+        const on = _es.codes.includes(c.code), open = _es.open.includes(c.code), mode = modeOf(c), co = c.coLecturers, n = c.issues.length, closing = mode === 'all';
+        const blockers = c.issues.filter(i => i.block), rejected = lifeOf(c.code).status === 'rejected';
         const label = _es.scoped ? `<span style="font-weight:850">${c.code} · ${c.name}</span>` : `<label style="display:flex;gap:10px;align-items:center;margin:0;cursor:pointer"><input type="checkbox" style="width:auto" ${on?'checked':''} onchange="esToggle('${c.code}',this.checked)"><span style="font-weight:850">${c.code}</span><span class="small">${c.name}</span></label>`;
         const status = n ? `<button class="ghost" type="button" style="padding:4px 10px;font-size:12px;color:#b45309" onclick="esExpand('${c.code}')">⚠ ${n} thing${n>1?'s':''} left ${open?'▴':'▾'}</button>` : `<span class="small" style="color:var(--green);font-weight:800">✓ All done</span>`;
-        const items = n && open ? c.issues.map(i=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px"><span class="small" style="color:#b45309;font-weight:700">${i.text}</span><button class="ghost" style="padding:4px 10px;font-size:12px" type="button" onclick="closeModals();${i.action}">${i.label}</button></div>`).join('') : '';
-        return `<div style="border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;${on?'':'opacity:.55'}"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">${label}${status}</div>${items}</div>`;
+        const items = n && open ? c.issues.map(i => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px"><span class="small" style="color:#b45309;font-weight:700">${i.text}${i.block?' <span class="tag red" style="padding:1px 7px;font-size:10px">Blocks ending for everyone</span>':''}</span><button class="ghost" style="padding:4px 10px;font-size:12px" type="button" onclick="closeModals();${i.action}">${i.label}</button></div>`).join('') : '';
+        const radio = (m, title, text) => `<label style="display:flex;gap:10px;align-items:flex-start;margin:0;padding:9px 11px;border:1.5px solid ${mode===m?'var(--brand)':'var(--line)'};background:${mode===m?'var(--brand-soft)':'#fff'};border-radius:11px;cursor:pointer"><input type="radio" name="mode-${c.code.replace(' ','')}" style="width:auto;margin-top:3px" ${mode===m?'checked':''} onchange="esMode('${c.code}','${m}')"><span><span style="font-weight:800">${title}</span><br><span class="small">${text}</span></span></label>`;
+        const choice = !on ? '' : co.length
+          ? `<div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">${radio('mine','Finish my teaching','Your records are archived. '+joinNames(co)+' and the '+c.students+' students are not affected.')}${radio('all','End for everyone','Asks '+joinNames(co)+' to approve. The course stays open for students until they do, then moves to their Archived Courses.')}</div>`
+          : `<div class="small" style="margin-top:8px">Ending closes this course for its ${c.students} students. It moves to their Archived Courses.</div>`;
+        const block = on && closing && blockers.length ? `<div class="small" style="color:var(--red);font-weight:700;margin-top:8px">To end this for everyone, first resolve: ${blockers.map(b=>b.text).join(', ')}.${co.length?' Or choose Finish my teaching.':''}</div>` : '';
+        const rej = rejected ? `<div class="small" style="margin-top:6px;color:var(--red)">Your earlier request was rejected${lifeOf(c.code).rejection?' by '+lifeOf(c.code).rejection.by+': “'+lifeOf(c.code).rejection.reason+'”':''}.</div>` : '';
+        return `<div style="border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;${on?'':'opacity:.55'}"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">${label}${status}</div>${rej}${items}${choice}${block}</div>`;
       }).join('');
-      body.innerHTML = `<p style="margin:0 0 14px;color:var(--text)">Your students, attendance and grades are saved under <strong>Past semesters</strong>. Nothing is deleted.</p>
+      const nMine = sel.filter(c => modeOf(c) === 'mine').length, nReq = sel.filter(c => modeOf(c) === 'all' && c.coLecturers.length).length, nEnd = sel.filter(c => !c.coLecturers.length).length;
+      const parts = [nMine && 'finishing your teaching on '+nMine+' course'+(nMine>1?'s':''), nReq && 'requesting closure on '+nReq, nEnd && 'ending '+nEnd+' for its students'].filter(Boolean);
+      body.innerHTML = `<p style="margin:0 0 12px;color:var(--text)">Your records, and your students' attendance and grades, are always saved under <strong>Past semesters</strong>. Nothing is deleted.</p>
         ${_es.scoped ? '' : '<div class="small" style="margin-bottom:8px">Untick any course that is still running.</div>'}${rows}
-        <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" type="button" ${sel.length?'':'disabled'} onclick="confirmEndSemester()">End semester</button><button class="ghost" type="button" onclick="closeModals()">Cancel</button></div>`;
+        ${parts.length ? `<div class="small" style="margin:6px 0 0;font-weight:700">You are ${parts.join(', ')}.</div>` : ''}
+        ${blocked ? '<div class="small" style="margin-top:6px;color:var(--red)">Resolve the items marked above, or choose Finish my teaching, to continue.</div>' : ''}
+        <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" type="button" ${sel.length && !blocked ? '' : 'disabled'} onclick="confirmEndSemester()">${nReq || nEnd ? 'Confirm' : 'Finish my teaching'}</button><button class="ghost" type="button" onclick="closeModals()">Cancel</button></div>`;
     }
+    function logEvent(c, event, scope){ semesterEvents.push({ event, scope, course:c.code, semester:ES_SEMESTER, program:c.program, expectedEnd:courseEnds[c.code]||null, recordedAt:new Date().toISOString(), source:'lecturer' }); }
     function confirmEndSemester(){
-      const endedOn = todayISO();   // the day the lecturer ended it
-      _es.endDate = endedOn;
-      _es.archived = [...new Set([..._es.archived, ..._es.codes])];
-      _es.codes.forEach(code => {
-        const c = ES_COURSES.find(x=>x.code===code);
-        semesterEvents.push({ event:'semester_ended', course:code, semester:ES_SEMESTER, program:c.program, expectedEnd:courseEnds[code]||null, endedOn, recordedAt:new Date().toISOString(), source:'lecturer' });
-        const card = document.querySelector(`.course-card[data-course="${code}"]`); if(!card) return;
-        card.style.background = '#f8fafc'; card.style.opacity = '.85'; card.style.cursor = 'default'; card.removeAttribute('onclick');
-        const tag = card.querySelector('.tag.green'); if(tag){ tag.className=''; tag.textContent='Ended · '+fmtDate(endedOn).replace(/ \d{4}$/,''); tag.style.cssText='background:#f1f5f9;color:var(--muted);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800'; }
+      const sel = ES_COURSES.filter(c => _es.codes.includes(c.code) && endable(c)), at = new Date().toISOString(); _es.result = [];
+      sel.forEach(c => { const L = lifeOf(c.code), mode = modeOf(c), co = c.coLecturers; delete L.rejection;
+        if (co.length && mode === 'mine') { L.status = 'finished'; L.history.push({who:'You', action:'finished their teaching', at}); logEvent(c,'teaching_finished','personal'); _es.result.push({code:c.code, kind:'finished', title:'your teaching is archived', text:joinNames(co)+' and the '+c.students+' students are not affected. The course stays open for them.'}); }
+        else if (co.length) { L.status = 'pending'; L.approvers = co.map(n => ({name:n, decision:'pending'})); L.history.push({who:'You', action:'requested closure', at}); logEvent(c,'closure_requested','shared'); _es.result.push({code:c.code, kind:'pending', title:'closure requested', text:'Waiting for '+joinNames(co)+'. They get a portal and email notification. The course stays open until everyone approves.'}); }
+        else { L.status = 'closed'; L.history.push({who:'You', action:'ended the course', at}); logEvent(c,'course_closed','shared'); _es.result.push({code:c.code, kind:'closed', title:'course ended', text:c.students+' students moved to Archived Courses.'}); }
       });
-      nextSemPrompt = { codes:_es.codes.slice(), active:true }; renderNextSemester(); renderSemesterEnding();
-      _es.step = 2; renderEndSemester();
+      syncArchived(); renderCourseLife();
+      const ended = sel.filter(c => ['finished','closed'].includes(lifeOf(c.code).status)).map(c => c.code);
+      if (ended.length) { nextSemPrompt = { codes:ended, active:true }; renderNextSemester(); }
+      renderSemesterEnding(); _es.step = 2; renderEndSemester();
+    }
+    function closeCourse(code, who){
+      const c = ES_COURSES.find(x => x.code === code), L = lifeOf(code); L.status = 'closed'; L.history.push({who, action:'closure approved', at:new Date().toISOString()}); logEvent(c,'course_closed','shared');
+      syncArchived(); renderCourseLife(); nextSemPrompt = { codes:[code], active:true }; renderNextSemester(); renderSemesterEnding();
+    }
+    // --- Pending / incoming closure requests (Action Needed)
+    function cancelClosure(code){ const L = lifeOf(code); L.status = 'active'; L.history.push({who:'You', action:'cancelled the request', at:new Date().toISOString()}); delete L.approvers; renderCourseLife(); showToast('Closure request cancelled. '+code+' stays open.'); }
+    function resubmitClosure(code){ const c = ES_COURSES.find(x => x.code === code), L = lifeOf(code); L.status = 'pending'; L.approvers = c.coLecturers.map(n => ({name:n, decision:'pending'})); L.history.push({who:'You', action:'resubmitted the request', at:new Date().toISOString()}); delete L.rejection; renderCourseLife(); showToast('Request sent again to '+joinNames(c.coLecturers)); }
+    function demoDecide(code, kind){
+      const c = ES_COURSES.find(x => x.code === code), L = lifeOf(code);
+      if (kind === 'approved') { L.approvers.forEach(a => a.decision = 'approved'); closeCourse(code, joinNames(c.coLecturers)); showToast(joinNames(c.coLecturers)+' approved. '+code+' is closed and '+c.students+' students have it in Archived Courses.'); }
+      else { L.status = 'rejected'; L.rejection = { by:c.coLecturers[0], reason:'We still have a make-up test to run.' }; L.history.push({who:c.coLecturers[0], action:'rejected', at:new Date().toISOString()}); renderCourseLife(); showToast(c.coLecturers[0]+' rejected the request. '+code+' stays open.'); }
+    }
+    function demoIncomingClosure(){
+      const st = lifeOf('CSC 305').status; if (!['active','rejected'].includes(st)) { showToast('CSC 305 is not open any more'); return; }
+      incoming = [{ id:'in1', code:'CSC 305', from:'Dr. Bello', others:[{name:'Dr. Eze', decision:'approved'}], rejecting:false }];
+      renderClosureItems(); showPage('dashboard');
+    }
+    function incomingReject(id, on){ incoming.find(x => x.id === id).rejecting = on; renderClosureItems(); }
+    function incomingApprove(id){ const r = incoming.find(x => x.id === id), c = ES_COURSES.find(x => x.code === r.code); incoming = incoming.filter(x => x.id !== id); closeCourse(r.code, 'You'); showToast('You approved. '+r.code+' is closed and '+c.students+' students have it in Archived Courses.'); }
+    function incomingSendReject(id){ const r = incoming.find(x => x.id === id), t = one('#rejReason-'+id); if (!t.value.trim()) { t.style.borderColor = 'var(--red)'; one('#rejErr-'+id).classList.remove('hidden'); return; } incoming = incoming.filter(x => x.id !== id); renderClosureItems(); showToast('Rejected. '+r.code+' stays open, and '+r.from+' will see your reason.'); }
+    function renderClosureItems(){
+      const m = one('#closureMount'); if (!m) return;
+      const waiting = ES_COURSES.filter(c => lifeOf(c.code).status === 'pending');
+      const box = 'border:1.5px solid #fcd34d;background:var(--amber-soft);border-radius:14px;padding:12px 14px;margin-bottom:12px';
+      m.innerHTML = incoming.map(r => { const c = ES_COURSES.find(x => x.code === r.code);
+        return `<div style="${box}"><div class="title">${r.from} asked to end ${r.code} for everyone</div><div class="small">${c.name} · ${c.year} · ${c.sem} · ${c.program}</div>
+          <div style="background:#fff;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px;line-height:1.6"><strong>If approved:</strong> the ${c.students} enrolled students move this course to Archived Courses. Your own records stay in Past semesters.<br><strong>Checked:</strong> open submissions 0 · unmarked assessments 0 · unpublished results 0<br><strong>Decisions:</strong> ${r.from} requested · ${r.others.map(o=>o.name+' '+o.decision).join(' · ')} · You: waiting</div>
+          ${r.rejecting ? `<textarea id="rejReason-${r.id}" rows="2" placeholder="Reason for rejecting (required)" style="min-height:0;margin-bottom:6px"></textarea><div id="rejErr-${r.id}" class="small hidden" style="color:var(--red);font-weight:700;margin-bottom:6px">Please give a reason.</div><div style="display:flex;gap:8px"><button class="btn" style="padding:6px 12px;font-size:13px" type="button" onclick="incomingSendReject('${r.id}')">Send rejection</button><button class="ghost" style="padding:6px 12px;font-size:13px" type="button" onclick="incomingReject('${r.id}',false)">Back</button></div>`
+          : `<div style="display:flex;gap:8px"><button class="btn" style="padding:6px 12px;font-size:13px" type="button" onclick="incomingApprove('${r.id}')">Approve</button><button class="ghost" style="padding:6px 12px;font-size:13px" type="button" onclick="incomingReject('${r.id}',true)">Reject</button></div>`}</div>`; }).join('')
+        + waiting.map(c => `<div style="${box}"><div class="title">Waiting for ${joinNames(c.coLecturers)}: ${c.code} closure</div><div class="small">You asked to end ${c.code} for everyone. It stays open until all approve. Silence never counts as approval.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><button class="ghost" style="padding:5px 11px;font-size:12px" type="button" onclick="cancelClosure('${c.code}')">Cancel request</button><span class="small">Prototype:</span><button class="tag amber" type="button" style="cursor:pointer" onclick="demoDecide('${c.code}','approved')">they approve</button><button class="tag amber" type="button" style="cursor:pointer" onclick="demoDecide('${c.code}','rejected')">one rejects</button></div></div>`).join('');
+    }
+    // --- Courses page: each card shows its lifecycle state
+    function renderCourseLife(){
+      ES_COURSES.forEach(c => { const card = document.querySelector(`.course-card[data-course="${c.code}"]`); if (!card) return;
+        const L = lifeOf(c.code), tag = card.querySelector('div[style*="gap:6px"]')?.children[1], endedStyle = 'background:#f1f5f9;color:var(--muted);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800';
+        card.querySelector('.life-note')?.remove();
+        const ended = ['finished','closed'].includes(L.status);
+        card.style.background = ended ? '#f8fafc' : ''; card.style.opacity = ended ? '.85' : ''; card.style.cursor = ended ? 'default' : 'pointer';
+        if (ended) card.removeAttribute('onclick'); else card.setAttribute('onclick', "showPage('courseDetail')");
+        if (tag) { tag.removeAttribute('style'); tag.className = 'tag ' + ({active:'green', pending:'amber', rejected:'red'}[L.status] || ''); tag.textContent = {active:'Active', pending:'Closure pending', rejected:'Closure rejected', finished:'You finished', closed:'Ended'}[L.status]; if (ended) { tag.className = ''; tag.style.cssText = endedStyle; } }
+        const note = { pending:`Waiting for ${joinNames(c.coLecturers)}. <a style="cursor:pointer;color:var(--brand);font-weight:800" onclick="event.stopPropagation();cancelClosure('${c.code}')">Cancel request</a>`,
+          rejected:`Rejected${L.rejection?' by '+L.rejection.by+': “'+L.rejection.reason+'”':''}. The course stays open. <a style="cursor:pointer;color:var(--brand);font-weight:800" onclick="event.stopPropagation();resubmitClosure('${c.code}')">Resubmit</a>`,
+          finished:'Your teaching is archived. The course is still open for '+joinNames(c.coLecturers)+' and the students.', closed:'Course closed. '+c.students+' students moved it to Archived Courses.' }[L.status];
+        if (note) card.insertAdjacentHTML('beforeend', `<div class="life-note small" style="margin-top:12px;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:10px">${note}</div>`);
+      });
+      renderClosureItems();
     }
     // ===== Semester-ending prompt (dashboard) =====
     // Shown from 3 days before a course's expected end date until its semester is ended. It only prompts: it never ends or archives anything.
@@ -2299,7 +2371,7 @@
     function daysUntil(iso){ return Math.round((new Date(iso+'T00:00:00') - new Date(todayISO()+'T00:00:00'))/86400000); }
     function renderSemesterEnding(){
       const m = one('#semesterEndingMount'); if(!m) return;
-      const due = ES_COURSES.filter(c => !_es.archived.includes(c.code) && courseEnds[c.code] && daysUntil(courseEnds[c.code]) <= SEM_PROMPT_DAYS);
+      const due = ES_COURSES.filter(c => endable(c) && courseEnds[c.code] && daysUntil(courseEnds[c.code]) <= SEM_PROMPT_DAYS);
       if(!due.length || _semPromptHidden){ m.innerHTML=''; return; }
       const first = due.map(c=>courseEnds[c.code]).sort()[0], d = daysUntil(first);
       const when = d < 0 ? 'was due to end on '+fmtDate(first) : d === 0 ? 'ends today' : 'ends '+(d===1?'tomorrow':'in '+d+' days')+' ('+fmtDate(first)+')';
@@ -2651,10 +2723,11 @@
         ${left.slice(0,2).map(r => `<div class="item"><div class="item-left"><div class="mini">${r.topic?'🧠':'🙋'}</div><div><div class="title">${r.title}</div><div class="small">${r.why(days).split('. ')[0].replace(/\.$/,'')}</div></div></div><button class="ghost" type="button" onclick="openExamPrepFor('CSC 401','students')">See</button></div>`).join('')}</div>`;
     }
     // A newly added course gets its own setup checklist on the dashboard
-    function addCourseSetup(code, name, done){
+    function addCourseSetup(code, name, done, offering){
       if(nextSemPrompt.active){ nextSemPrompt.active=false; renderNextSemester(); }
-      setupCourses = setupCourses.filter(c=>c.code!==code);
-      setupCourses.push({ code, name, done:Object.assign({outline:false,class:false,resource:false}, done), hidden:false, ready:false });
+      const year = offering?.year || '2025/2026', sem = offering?.sem || '1st Semester';
+      setupCourses = setupCourses.filter(c => !(c.code===code && c.year===year && c.sem===sem));
+      setupCourses.push({ code, name, year, sem, done:Object.assign({outline:false,class:false,resource:false}, done), hidden:false, ready:false });
       renderCourseSetup(); showPage('dashboard');
     }
     // --- Assignment question builder ---
@@ -4114,7 +4187,7 @@ What would you like to look at?`;
       all('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{all('[data-tab]').forEach(x=>x.classList.remove('active'));all('.tab-content').forEach(x=>x.classList.remove('active'));tab.classList.add('active');document.getElementById(tab.dataset.tab+'Tab')?.classList.add('active')}));
       all('[data-settings]').forEach(tab=>tab.addEventListener('click',()=>{all('[data-settings]').forEach(x=>x.classList.remove('active'));all('.settings-panel').forEach(x=>x.classList.remove('active'));tab.classList.add('active');document.getElementById(tab.dataset.settings+'Settings')?.classList.add('active')}));
       initModalA11y();
-      renderCourseSetup(); resetMaterialAlerts(); renderSemesterEnding(); loadExamState(); renderExamPrep();
+      renderCourseSetup(); resetMaterialAlerts(); renderSemesterEnding(); renderCourseLife(); loadExamState(); renderExamPrep();
       initChatHistoryMenu();
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindEvents);else bindEvents();
