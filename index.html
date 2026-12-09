@@ -265,7 +265,7 @@ if(!customElements.get("iconify-icon"))customElements.define("iconify-icon",Loca
     .theme-opt{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#fff;font-weight:850;font-size:13px;line-height:1.8}.theme-opt.selected{border:2px solid var(--brand);background:var(--brand-soft)}
     #settingsLayout{grid-template-columns:220px minmax(0,1fr)}.ann-layout{grid-template-columns:minmax(0,2fr) minmax(240px,1fr)}#app select{max-width:100%}
     @media(max-width:900px){#settingsLayout,.ann-layout{grid-template-columns:minmax(0,1fr)}}
-    .sc-note{border:1px solid #fcd34d;background:#fef3c7;color:#9a3412;border-radius:16px;padding:14px 18px;margin-bottom:18px;font-size:15px}.sc-note.physical{border-color:#bfdbfe;background:var(--brand-soft);color:#1e3a8a}.sc-box{border:1px solid #fcd34d;background:#fef3c7;color:#9a3412;border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.5}.sc-box.sc-ok{border-color:#bbf7d0;background:var(--green-soft);color:#166534}#scStartBtn:disabled{opacity:.45;cursor:not-allowed}
+    .sc-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:560px){.sc-grid3{grid-template-columns:1fr}}.sc-label{font-size:13px;font-weight:800;margin:0 0 8px}.sc-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sc-mode{position:relative;display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;margin:0;font-weight:400}.sc-mode input{position:absolute;opacity:0;pointer-events:none}.sc-mode strong{display:block;font-size:15px}.sc-mode .small{display:block;margin-top:2px}.sc-ico{width:34px;height:34px;border-radius:10px;background:#f1f5f9;display:grid;place-items:center;flex:0 0 auto}.sc-mode:has(input:checked){border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px rgba(37,99,235,.10)}.sc-mode:has(input:focus-visible){outline:2px solid var(--brand);outline-offset:2px}@media(max-width:560px){.sc-modes{grid-template-columns:1fr}}.sc-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1f5f9;border-radius:14px;padding:4px}.sc-seg label,.sc-pills label{margin:0;cursor:pointer;font-weight:800}.sc-seg input,.sc-pills input{position:absolute;opacity:0;pointer-events:none}.sc-seg span{display:block;text-align:center;padding:10px;border-radius:11px;font-size:14px;color:var(--muted)}.sc-seg input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(15,23,42,.10)}.sc-pills{display:flex;gap:8px;flex-wrap:wrap}.sc-pills span{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px}.sc-pills input:checked+span{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}.sc-seg input:focus-visible+span,.sc-pills input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1;display:inline-block}.dot.ok{background:var(--green)}.sc-inline{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}.sc-more{margin-top:16px;border:1px solid var(--line);border-radius:14px}.sc-more summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font-size:13px;color:var(--text)}.sc-more summary::-webkit-details-marker{display:none}.sc-more[open] summary .linkbtn{visibility:hidden}.sc-more-body{border-top:1px solid var(--line);padding:14px}.sc-rec{display:flex;gap:12px;align-items:flex-start;margin-top:16px}.sc-switch{position:relative;display:inline-block;width:40px;height:24px;flex:0 0 auto;margin:0}.sc-switch input{opacity:0;width:0;height:0}.sc-track{position:absolute;inset:0;background:#cbd5e1;border-radius:999px;transition:.15s;cursor:pointer}.sc-track::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}.sc-switch input:checked+.sc-track{background:var(--brand)}.sc-switch input:checked+.sc-track::after{transform:translateX(16px)}.sc-switch input:disabled+.sc-track{opacity:.45;cursor:not-allowed}.sc-switch input:focus-visible+.sc-track{outline:2px solid var(--brand);outline-offset:2px}.sc-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}#scStartBtn:disabled{opacity:.45;cursor:not-allowed}
   </style>
 </head>
 <body>
@@ -917,29 +917,34 @@ if(!customElements.get("iconify-icon"))customElements.define("iconify-icon",Loca
     <div style="display:flex;gap:10px;margin-top:16px"><button class="btn" data-toast="Topic saved" type="button">Save Topic</button><button class="ghost" data-close-modal type="button">Cancel</button></div>
   </div></div>
 
-  <div class="modal" id="attendanceModal"><div class="modal-card" style="max-width:820px"><div class="modal-head"><h3>Start Class</h3><button class="close" data-close-modal type="button">×</button></div>
-    <div class="sc-note" id="scModeNote"></div>
-    <div class="form-grid">
-      <div><label>Class Topic</label><select><option>Memory Management</option><option>Process Management</option><option>Introduction to OS</option></select></div>
-      <div><label>Class Mode</label><select id="scMode" onchange="updateStartClass()"><option value="physical">Physical (In Class)</option><option value="virtual">Virtual (Online Call)</option></select></div>
-      <div class="sc-virtual"><label>Class Platform</label><select id="scPlatform" onchange="updateStartClass()"><option value="zoom">Zoom</option><option value="meet">Google Meet</option><option value="teams">Microsoft Teams</option></select></div>
-      <div class="sc-virtual"><label>Class Duration</label><select><option>30 mins</option><option selected>1 hour</option><option>1 hr 30 mins</option><option>2 hours</option><option>3 hours</option></select></div>
-      <div><label>Attendance Duration</label><select><option>15 minutes</option><option selected>30 minutes</option><option>60 minutes</option><option>120 minutes</option></select></div>
-      <div><label>Late Threshold</label><select><option>No late marking</option><option>10 minutes</option><option>15 minutes</option><option>20 minutes</option><option>30 minutes</option></select></div>
+  <div class="modal" id="attendanceModal"><div class="modal-card sc-card" style="max-width:600px"><div class="modal-head" style="margin-bottom:2px"><h3>Start Class</h3><button class="close" data-close-modal type="button">×</button></div>
+    <p class="small" style="margin:0 0 18px">CSC 401 · Operating Systems in Computing Technology</p>
+
+    <div class="form-row"><label for="scTopic">Class Topic</label><select id="scTopic"><option>Memory Management</option><option>Process Management</option><option>Introduction to OS</option></select></div>
+
+    <div class="sc-grid3">
+      <div><label for="scDuration">Class Duration</label><select id="scDuration"><option>30 mins</option><option selected>1 hour</option><option>1 hr 30 mins</option><option>2 hours</option><option>3 hours</option></select></div>
+      <div><label for="scAttDur">Attendance Duration</label><select id="scAttDur"><option>15 minutes</option><option selected>30 minutes</option><option>60 minutes</option><option>120 minutes</option></select></div>
+      <div><label for="scLate">Late Threshold</label><select id="scLate"><option>No late marking</option><option>10 minutes</option><option>15 minutes</option><option>20 minutes</option><option>30 minutes</option></select></div>
     </div>
-    <div class="sc-box sc-virtual" id="scRecordBox" style="margin-top:16px">
-      <label style="display:flex;gap:10px;align-items:center;margin:0;color:#9a3412;font-weight:850"><input type="checkbox" id="scRecord" style="width:auto"> Record this class</label>
-      <p style="margin:8px 0 0">Recording starts when the class begins. When the class ends, Cubbes saves the recording so you and your students can watch or listen to it in Cubbes.</p>
-      <p style="margin:8px 0 0"><strong>Recording is not available on free personal accounts.</strong> Google Meet needs a paid Google Workspace account (Business Standard or higher, or Education Plus / Teaching &amp; Learning) and not a personal @gmail.com account. Zoom needs a paid Zoom plan (Pro or higher) and not a free Basic account. Microsoft Teams classes can’t be recorded in Cubbes yet.</p>
+
+    <div class="sc-label" style="margin-top:18px">How are you teaching?</div>
+    <div class="sc-modes" role="radiogroup" aria-label="Class mode">
+      <label class="sc-mode"><input type="radio" name="scModeR" value="physical" onchange="setScMode(this.value)"><span class="sc-ico">📍</span><span><strong>In person</strong><span class="small">Students check in from the classroom</span></span></label>
+      <label class="sc-mode"><input type="radio" name="scModeR" value="virtual" onchange="setScMode(this.value)"><span class="sc-ico">🎥</span><span><strong>Online</strong><span class="small">We create the meeting link for you</span></span></label>
     </div>
-    <div class="sc-box" id="scZoomBox" style="margin-top:16px">
-      <div style="font-size:16px;line-height:1.5"><strong>Connect your Zoom account.</strong> Zoom classes are hosted on your own Zoom account (personal or your school’s Zoom).</div>
-      <button class="soft" style="margin-top:14px" type="button" onclick="zoomConnected=true;updateStartClass()">Connect Zoom account</button>
-      <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800">Using your school’s Zoom account?</summary><p class="small" style="margin:8px 0 0">[Placeholder: the live wording behind this link wasn't captured yet.]</p></details>
+
+    <div id="scOnline" style="margin-top:16px">
+      <label for="scPlatSel">Platform</label>
+      <select id="scPlatSel" onchange="setScPlat(this.value)"><option value="meet">Google Meet · Connected</option><option value="zoom" id="scZoomOpt">Zoom · Not connected</option><option value="teams">Microsoft Teams</option></select>
+      <div class="sc-inline" id="scZoomConnect"><span>Zoom isn’t connected yet.</span><button class="linkbtn" type="button" onclick="connectZoomInline()">Connect Zoom</button></div>
+      <div class="sc-rec">
+        <label class="sc-switch"><input type="checkbox" id="scRecord" aria-label="Record this class"><span class="sc-track"></span></label>
+        <div><div style="font-weight:800">Record this class</div><div class="small" id="scRecHint"></div></div>
+      </div>
     </div>
-    <div class="sc-box sc-ok" id="scZoomOkBox" style="margin-top:16px">Zoom account connected. Your Zoom classes are hosted on this account.</div>
-    <div class="sc-box sc-ok" id="scMeetBox" style="margin-top:16px">Google Meet classes are hosted on samson.lecturer@babcock.edu.ng.</div>
-    <button class="btn" id="scStartBtn" style="margin-top:18px" onclick="startClassFromDialog()" type="button">Start Class</button>
+
+    <div class="sc-foot"><span class="small" id="scBlocked" aria-live="polite"></span><div style="display:flex;gap:10px;margin-left:auto"><button class="ghost" data-close-modal type="button">Cancel</button><button class="btn" id="scStartBtn" onclick="startClassFromDialog()" type="button">Start Class</button></div></div>
   </div></div>
 
   <!-- ASSIGNMENT MODAL -->
@@ -2891,23 +2896,30 @@ What would you like to look at?`;
       openModal('editCourseModal');
     }
     function pickTheme(b){ all('.theme-opt').forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); }
-    let zoomConnected=false;
+    let zoomConnected=false, scMode='physical', scPlat='meet';
+    const SC_PLAT_NAMES={meet:'Google Meet',zoom:'Zoom',teams:'Microsoft Teams'};
+    function setScMode(v){ scMode=v; updateStartClass(); }
+    function setScPlat(v){ scPlat=v; updateStartClass(); }
+    function connectZoomInline(){ zoomConnected=true; const o=one('#scZoomOpt'); if(o) o.textContent='Zoom · Connected'; updateStartClass(); }
     function updateStartClass(){
-      const virtual=one('#scMode')?.value==='virtual', plat=one('#scPlatform')?.value;
-      const note=one('#scModeNote');
-      if(note){ note.classList.toggle('physical',!virtual); note.innerHTML = virtual ? '<strong>Virtual Class.</strong> A meeting link will be generated automatically. Students can join via the app.' : '<strong>Geolocation required.</strong> Students must be within the class location range to mark attendance.'; }
-      all('.sc-virtual').forEach(el=>el.style.display=virtual?'':'none');
-      const rec=one('#scRecord'); if(rec){ rec.disabled = plat==='teams'; if(plat==='teams') rec.checked=false; }
-      const needZoom = virtual && plat==='zoom' && !zoomConnected;
-      one('#scZoomBox').style.display = needZoom ? '' : 'none';
-      one('#scMeetBox').style.display = (virtual && plat==='meet') ? '' : 'none';
-      one('#scZoomOkBox').style.display = (virtual && plat==='zoom' && zoomConnected) ? '' : 'none';
-      one('#scStartBtn').disabled = needZoom;
+      all('input[name="scModeR"]').forEach(r=>r.checked=r.value===scMode);
+      const ps=one('#scPlatSel'); if(ps) ps.value=scPlat;
+      const online=scMode==='virtual';
+      one('#scOnline').style.display=online?'':'none';
+      one('#scZoomConnect').style.display=(online&&scPlat==='zoom'&&!zoomConnected)?'':'none';
+      const rec=one('#scRecord'); rec.disabled = scPlat==='teams'; if(rec.disabled) rec.checked=false;
+      one('#scRecHint').textContent = scPlat==='teams' ? 'Not available for Teams yet.' : scPlat==='zoom' ? 'Needs a paid Zoom plan (Pro or higher).' : 'Needs a paid Google Workspace account.';
+      updateScSummary();
+    }
+    function updateScSummary(){
+      const blocked=scMode==='virtual'&&scPlat==='zoom'&&!zoomConnected;
+      one('#scStartBtn').disabled=blocked;
+      one('#scBlocked').textContent = blocked ? 'Connect Zoom to start.' : '';
     }
     function startClassFromDialog(){
-      const virtual=one('#scMode')?.value==='virtual';
+      const online=scMode==='virtual';
       startAttendanceSession(); switchToCurrentSession();
-      showToast(virtual ? 'Class started. Students can join the meeting from the app.' : 'Class started. Attendance is open.');
+      showToast(online ? 'Class started. Students can join the meeting from the app.' : 'Class started. Attendance is open.');
     }
     function bindEvents(){
       one('#signInButton')?.addEventListener('click',enterApp);
