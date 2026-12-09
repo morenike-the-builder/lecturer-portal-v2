@@ -265,6 +265,7 @@ if(!customElements.get("iconify-icon"))customElements.define("iconify-icon",Loca
     .theme-opt{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#fff;font-weight:850;font-size:13px;line-height:1.8}.theme-opt.selected{border:2px solid var(--brand);background:var(--brand-soft)}
     #settingsLayout{grid-template-columns:220px minmax(0,1fr)}.ann-layout{grid-template-columns:minmax(0,2fr) minmax(240px,1fr)}#app select{max-width:100%}
     @media(max-width:900px){#settingsLayout,.ann-layout{grid-template-columns:minmax(0,1fr)}}
+    .sc-note{border:1px solid #fcd34d;background:#fef3c7;color:#9a3412;border-radius:16px;padding:14px 18px;margin-bottom:18px;font-size:15px}.sc-note.physical{border-color:#bfdbfe;background:var(--brand-soft);color:#1e3a8a}.sc-box{border:1px solid #fcd34d;background:#fef3c7;color:#9a3412;border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.5}.sc-box.sc-ok{border-color:#bbf7d0;background:var(--green-soft);color:#166534}#scStartBtn:disabled{opacity:.45;cursor:not-allowed}
   </style>
 </head>
 <body>
@@ -437,10 +438,10 @@ if(!customElements.get("iconify-icon"))customElements.define("iconify-icon",Loca
                     <thead><tr><th>Date</th><th>Topic</th><th>Type</th><th>Present</th><th>On time</th><th>Late</th><th>Status</th><th>Created By</th><th>Action(s)</th></tr></thead>
                     <tbody>
                       <tr><td>May 25, 2026, 12:54 PM</td><td>Memory Management</td><td><span class="tag blue">Physical</span></td><td>88</td><td>81</td><td>7</td><td><span class="tag red" style="background:#ef4444;color:#fff;border-radius:6px;padding:4px 10px">Ended</span></td><td>You</td><td><button class="iconbtn" style="width:32px;height:32px;border-radius:8px;font-size:16px" data-modal="attendanceHistoryModal" type="button">···</button></td></tr>
-                      <tr><td>May 22, 2026, 11:21 AM</td><td>Process Management</td><td><span class="tag blue">Physical</span></td><td>96</td><td>88</td><td>8</td><td><span class="tag red" style="background:#ef4444;color:#fff;border-radius:6px;padding:4px 10px">Ended</span></td><td>You</td><td><button class="iconbtn" style="width:32px;height:32px;border-radius:8px;font-size:16px" data-modal="attendanceHistoryModal" type="button">···</button></td></tr>
+                      <tr><td>May 22, 2026, 11:21 AM</td><td>Process Management</td><td><span class="tag purple">Virtual</span></td><td>96</td><td>88</td><td>8</td><td><span class="tag red" style="background:#ef4444;color:#fff;border-radius:6px;padding:4px 10px">Ended</span></td><td>You</td><td><button class="iconbtn" style="width:32px;height:32px;border-radius:8px;font-size:16px" data-modal="attendanceHistoryModal" type="button">···</button></td></tr>
                       <tr><td>May 22, 2026, 11:04 AM</td><td>File Systems</td><td><span class="tag blue">Physical</span></td><td>0</td><td>0</td><td>0</td><td><span class="tag red" style="background:#ef4444;color:#fff;border-radius:6px;padding:4px 10px">Ended</span></td><td>You</td><td><button class="iconbtn" style="width:32px;height:32px;border-radius:8px;font-size:16px" data-modal="attendanceHistoryModal" type="button">···</button></td></tr>
                       <tr><td>May 18, 2026, 3:50 PM</td><td>Introduction to OS</td><td><span class="tag blue">Physical</span></td><td>100</td><td>92</td><td>8</td><td><span class="tag red" style="background:#ef4444;color:#fff;border-radius:6px;padding:4px 10px">Ended</span></td><td>You</td><td><button class="iconbtn" style="width:32px;height:32px;border-radius:8px;font-size:16px" data-modal="attendanceHistoryModal" type="button">···</button></td></tr>
-                      <tr><td>Apr 10, 2026, 5:47 PM</td><td>CPU Scheduling</td><td><span class="tag blue">Physical</span></td><td>6</td><td>6</td><td>0</td><td><span class="tag red" style="background:#ef4444;color:#fff;border-radius:6px;padding:4px 10px">Ended</span></td><td>You</td><td><button class="iconbtn" style="width:32px;height:32px;border-radius:8px;font-size:16px" data-modal="attendanceHistoryModal" type="button">···</button></td></tr>
+                      <tr><td>Apr 10, 2026, 5:47 PM</td><td>CPU Scheduling</td><td><span class="tag purple">Virtual</span></td><td>6</td><td>6</td><td>0</td><td><span class="tag red" style="background:#ef4444;color:#fff;border-radius:6px;padding:4px 10px">Ended</span></td><td>You</td><td><button class="iconbtn" style="width:32px;height:32px;border-radius:8px;font-size:16px" data-modal="attendanceHistoryModal" type="button">···</button></td></tr>
                       <tr><td>Feb 2, 2026, 12:10 PM</td><td>Memory Management</td><td><span class="tag blue">Physical</span></td><td>2</td><td>2</td><td>0</td><td><span class="tag red" style="background:#ef4444;color:#fff;border-radius:6px;padding:4px 10px">Ended</span></td><td>You</td><td><button class="iconbtn" style="width:32px;height:32px;border-radius:8px;font-size:16px" data-modal="attendanceHistoryModal" type="button">···</button></td></tr>
                       <tr><td>Feb 2, 2026, 11:52 AM</td><td>Synchronization</td><td><span class="tag blue">Physical</span></td><td>1</td><td>1</td><td>0</td><td><span class="tag red" style="background:#ef4444;color:#fff;border-radius:6px;padding:4px 10px">Ended</span></td><td>You</td><td><button class="iconbtn" style="width:32px;height:32px;border-radius:8px;font-size:16px" data-modal="attendanceHistoryModal" type="button">···</button></td></tr>
                       <tr><td>Feb 2, 2026, 11:46 AM</td><td>Introduction to OS</td><td><span class="tag blue">Physical</span></td><td>2</td><td>2</td><td>0</td><td><span class="tag red" style="background:#ef4444;color:#fff;border-radius:6px;padding:4px 10px">Ended</span></td><td>You</td><td><button class="iconbtn" style="width:32px;height:32px;border-radius:8px;font-size:16px" data-modal="attendanceHistoryModal" type="button">···</button></td></tr>
@@ -916,7 +917,30 @@ if(!customElements.get("iconify-icon"))customElements.define("iconify-icon",Loca
     <div style="display:flex;gap:10px;margin-top:16px"><button class="btn" data-toast="Topic saved" type="button">Save Topic</button><button class="ghost" data-close-modal type="button">Cancel</button></div>
   </div></div>
 
-  <div class="modal" id="attendanceModal"><div class="modal-card"><div class="modal-head"><h3>Start Geolocation Attendance</h3><button class="close" data-close-modal type="button">×</button></div><div class="notice"><strong>Geolocation required.</strong> Students must be within the class location range to mark attendance.</div><div class="form-grid"><div><label>Class Topic</label><select><option>Memory Management</option><option>Process Management</option><option>File Systems</option></select></div><div><label>Attendance Time</label><select><option>15 minutes</option><option>30 minutes</option><option>80 minutes</option><option>120 minutes</option></select></div><div><label>Late Threshold</label><select><option>No late marking</option><option>10 minutes</option><option>15 minutes</option><option>20 minutes</option><option>30 minutes</option></select></div></div><button class="btn" style="margin-top:16px" onclick="startAttendanceSession();switchToCurrentSession()" data-toast="Attendance session started" type="button">Start Attendance</button></div></div>
+  <div class="modal" id="attendanceModal"><div class="modal-card" style="max-width:820px"><div class="modal-head"><h3>Start Class</h3><button class="close" data-close-modal type="button">×</button></div>
+    <div class="sc-note" id="scModeNote"></div>
+    <div class="form-grid">
+      <div><label>Class Topic</label><select><option>Memory Management</option><option>Process Management</option><option>Introduction to OS</option></select></div>
+      <div><label>Class Mode</label><select id="scMode" onchange="updateStartClass()"><option value="physical">Physical (In Class)</option><option value="virtual">Virtual (Online Call)</option></select></div>
+      <div class="sc-virtual"><label>Class Platform</label><select id="scPlatform" onchange="updateStartClass()"><option value="zoom">Zoom</option><option value="meet">Google Meet</option><option value="teams">Microsoft Teams</option></select></div>
+      <div class="sc-virtual"><label>Class Duration</label><select><option>30 mins</option><option selected>1 hour</option><option>1 hr 30 mins</option><option>2 hours</option><option>3 hours</option></select></div>
+      <div><label>Attendance Duration</label><select><option>15 minutes</option><option selected>30 minutes</option><option>60 minutes</option><option>120 minutes</option></select></div>
+      <div><label>Late Threshold</label><select><option>No late marking</option><option>10 minutes</option><option>15 minutes</option><option>20 minutes</option><option>30 minutes</option></select></div>
+    </div>
+    <div class="sc-box sc-virtual" id="scRecordBox" style="margin-top:16px">
+      <label style="display:flex;gap:10px;align-items:center;margin:0;color:#9a3412;font-weight:850"><input type="checkbox" id="scRecord" style="width:auto"> Record this class</label>
+      <p style="margin:8px 0 0">Recording starts when the class begins. When the class ends, Cubbes saves the recording so you and your students can watch or listen to it in Cubbes.</p>
+      <p style="margin:8px 0 0"><strong>Recording is not available on free personal accounts.</strong> Google Meet needs a paid Google Workspace account (Business Standard or higher, or Education Plus / Teaching &amp; Learning) and not a personal @gmail.com account. Zoom needs a paid Zoom plan (Pro or higher) and not a free Basic account. Microsoft Teams classes can’t be recorded in Cubbes yet.</p>
+    </div>
+    <div class="sc-box" id="scZoomBox" style="margin-top:16px">
+      <div style="font-size:16px;line-height:1.5"><strong>Connect your Zoom account.</strong> Zoom classes are hosted on your own Zoom account (personal or your school’s Zoom).</div>
+      <button class="soft" style="margin-top:14px" type="button" onclick="zoomConnected=true;updateStartClass()">Connect Zoom account</button>
+      <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800">Using your school’s Zoom account?</summary><p class="small" style="margin:8px 0 0">[Placeholder: the live wording behind this link wasn't captured yet.]</p></details>
+    </div>
+    <div class="sc-box sc-ok" id="scZoomOkBox" style="margin-top:16px">Zoom account connected. Your Zoom classes are hosted on this account.</div>
+    <div class="sc-box sc-ok" id="scMeetBox" style="margin-top:16px">Google Meet classes are hosted on samson.lecturer@babcock.edu.ng.</div>
+    <button class="btn" id="scStartBtn" style="margin-top:18px" onclick="startClassFromDialog()" type="button">Start Class</button>
+  </div></div>
 
   <!-- ASSIGNMENT MODAL -->
   <div class="modal" id="assignmentModal"><div class="modal-card" style="max-width:680px"><div class="modal-head"><h3>Create Assignment</h3><button class="close" data-close-modal type="button">×</button></div><div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn" data-toast="Assignment published" type="button">Publish</button><button class="ghost" data-toast="Draft saved" type="button">Save Draft</button></div>
@@ -1343,6 +1367,7 @@ if(!customElements.get("iconify-icon"))customElements.define("iconify-icon",Loca
     function openModal(id){
       const m = document.getElementById(id); if(!m) return;
       _modalReturnFocus = document.activeElement;
+      if(id==='attendanceModal'){ updateStartClass(); }
       if(id==='courseModal'){ showNewRecord(false); one('#acReview')?.classList.add('hidden'); const q=one('#dcSearch'); if(q){q.value=''; filterDeptCourses('');} one('#dcList')?.classList.add('hidden'); }
       closeModals();
       m.classList.add('open');
@@ -2866,6 +2891,24 @@ What would you like to look at?`;
       openModal('editCourseModal');
     }
     function pickTheme(b){ all('.theme-opt').forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); }
+    let zoomConnected=false;
+    function updateStartClass(){
+      const virtual=one('#scMode')?.value==='virtual', plat=one('#scPlatform')?.value;
+      const note=one('#scModeNote');
+      if(note){ note.classList.toggle('physical',!virtual); note.innerHTML = virtual ? '<strong>Virtual Class.</strong> A meeting link will be generated automatically. Students can join via the app.' : '<strong>Geolocation required.</strong> Students must be within the class location range to mark attendance.'; }
+      all('.sc-virtual').forEach(el=>el.style.display=virtual?'':'none');
+      const rec=one('#scRecord'); if(rec){ rec.disabled = plat==='teams'; if(plat==='teams') rec.checked=false; }
+      const needZoom = virtual && plat==='zoom' && !zoomConnected;
+      one('#scZoomBox').style.display = needZoom ? '' : 'none';
+      one('#scMeetBox').style.display = (virtual && plat==='meet') ? '' : 'none';
+      one('#scZoomOkBox').style.display = (virtual && plat==='zoom' && zoomConnected) ? '' : 'none';
+      one('#scStartBtn').disabled = needZoom;
+    }
+    function startClassFromDialog(){
+      const virtual=one('#scMode')?.value==='virtual';
+      startAttendanceSession(); switchToCurrentSession();
+      showToast(virtual ? 'Class started. Students can join the meeting from the app.' : 'Class started. Attendance is open.');
+    }
     function bindEvents(){
       one('#signInButton')?.addEventListener('click',enterApp);
       one('#openSideButton')?.addEventListener('click',openSide);

@@ -57,6 +57,14 @@ Notifications panel: "Notifications · N unread · Mark all read · ×". Items l
 
 **Attendance:** "Attendance Management" · "Track and manage student attendance" · **Upload Past Attendance** · **+ Start Class**. Sub-tabs Session History / Current Session. "Attendance History · N sessions recorded" · All Status (Ended/Active) · ↓ Export CSV. Columns: Date · Topic · Type (Physical) · Present · On time · Late · Status · Created By ("You") · Action(s) (···).
 
+**Start Class dialog** (from "+ Start Class"; taken from a screenshot of the live dialog, 9 Dec 2026):
+- Title "Start Class". A banner for the mode: **Virtual Class.** "A meeting link will be generated automatically. Students can join via the app."
+- Fields: Class Topic (from the syllabus) · Class Mode (e.g. "Virtual (Online Call)") · Class Platform (e.g. Zoom) · Class Duration (e.g. "30 mins") · Attendance Duration (e.g. "30 minutes") · Late Threshold ("No late marking", …).
+- ☐ **Record this class**: "Recording starts when the class begins. When the class ends, Cubbes saves the recording so you and your students can watch or listen to it in Cubbes." **Recording is not available on free personal accounts.** Google Meet needs paid Google Workspace (Business Standard or higher, or Education Plus / Teaching & Learning), not @gmail.com. Zoom needs a paid plan (Pro or higher), not free Basic. Microsoft Teams classes can't be recorded in Cubbes yet.
+- If Zoom isn't connected: **Connect your Zoom account.** "Zoom classes are hosted on your own Zoom account (personal or your school's Zoom)." · **Connect Zoom account** · ▸ "Using your school's Zoom account?" The Start Class button looks disabled until Zoom is connected.
+- Not seen yet; the prototype guesses these, so check them against live: the label for the physical option ("Physical (In Class)") and its banner (the original geolocation wording); the full option lists for platform and durations; what shows for Google Meet and Teams; the text behind "Using your school's Zoom account?"; and the button label (cut off in the screenshot; prototype uses "Start Class").
+- The attendance history Type column shows "Virtual" for online classes.
+
 **Assignments:** "Assignments · N assignments total" · **+ Create Assignment**. Empty: 📝 "No assignments added yet" · "Add your first theory assignment to get started. You can choose between typed answers or handwritten snap-and-submit options." · **+ Create Your First Assignment**.
 - Create Assignment modal: **Publish** / **Save Draft** at the top · Assignment Title* ("e.g. Memory Management Essay") · Due Date & Time* · Total Points (auto-calculated) · Late Submission (Allow with penalty / Do not allow) · Late Submission Penalty (% deducted per late submission)* · Instructions · Questions (+ Add Question; Q1 with Points, Remove).
 
