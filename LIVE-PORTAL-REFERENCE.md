@@ -130,3 +130,23 @@ Reached only from Dashboard → Action Needed → **View Insights**. This is the
 - Live Session Management has "Delete {session} (created by mistake / test)". Should End semester keep a delete path for mistaken sessions?
 - Live Add Course lists courses the lecturer already teaches and has duplicate department records. The spec's greying-out needs the offering key (code + year + semester + programme), and the duplicates need cleaning by Content Ops.
 - The At Risk Threshold is per course on live. Should the semester-ending and material-request logic read it, or stay fixed?
+
+## Built from the V1 re-design spec (Course enrolment & session flow), 9 Dec 2026
+
+These screens go beyond live. They come from Morenike's "V1 RE-DESIGN COURSE ENROLMENT & SESSION FLOW" doc, built from its designs with some improvements. Everything else still mirrors live.
+
+| Area | Where in the prototype | What changed vs the spec designs |
+|---|---|---|
+| 1. Add Course | Courses → + Add Course (3-step wizard) | Duplicate-record check while typing; "existing class" check offers *request to join* or *create a separate class with a reason* |
+| 2. Courses list | Courses | Status tiles (Active / Upcoming / Closing / Archived) double as filters |
+| 3. Course header | Course page | Status chip, period line, pending-requests KPI that opens Requests |
+| 4. Edit Course | Course page → Edit Course | Splits the shared course record from this class; academic period locked |
+| 5. Enrolment settings | Course page → Enrolment Settings | Class code + link with copy/regenerate; institution-managed shown but disabled |
+| 6. Students | Students tab | Select students → Move to group (past attendance stays on their record); removal needs a reason; join and withdrawal requests with history |
+| 7. Teaching team | Overview → Teaching Team → Manage | Approve or decline co-lecturer requests; roles Coordinator / Co-lecturer / Group lecturer |
+| 8. Session management | Course page → Session Management | Lifecycle strip; Closing → Archive with outstanding-work check and co-lecturer approval; previous sessions; reactivate needs a reason; coordinator handover before leaving; delete blocked once there is history |
+| 9. Teaching groups | Groups tab | **Light version:** a list (name, lecturer, student count, Edit); create/edit is name + one lecturer; delete blocked while it has students; one switch "Let students pick their group" |
+| 10. Audience picker | Start Class, Assignment, Assessment, Resource, Announcement, Evaluation | One "Who is this for?" dropdown (All students / each group, with counts); hidden when the course has no groups |
+| 11. Learning context | Resource (linked topic), Announcement (attach item), attendance history (group column + filter) | — |
+| 9b. Groups across teaching | Outline, Assignments, Assessments | **One rule everywhere: create once, choose who it's for, filter by group to follow up.** Outline is shared; ticking a topic asks which groups it was taught to (date + who taught it), topics show a chip per group and "Group C next", and progress counts each group's share. Assignments show "For:", filter by group, submissions have a Group column and filter, and a group assignment can be copied for another group with its own due date. Assessments have a For column, a group filter, and results with average score per group (tap to filter) |
+| 12. Evaluations | Sidebar → Evaluations; Overview → Course evaluation | Templates with editable questions; release options; results hidden under 5 responses (and per group); results with distribution, comment samples and by-group view; release to students |

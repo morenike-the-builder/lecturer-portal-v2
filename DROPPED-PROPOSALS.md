@@ -2,6 +2,8 @@
 
 The prototype was reset to mirror the live portal (lecturers.cubbes.app) exactly, using the Under-Graduate / bsc context. These are the not-yet-built ideas taken out so they can be rebuilt. Each one is still in git history. The commit after each item is where to find the old version (`git show <commit>:index.html`). The written spec for items 1–6 is in `SPEC-dashboard-onboarding-and-material-requests.md`, which stays in the repo as-is.
 
+> **Update, 9 Dec 2026:** item 3 (Add course) and item 4 (End semester) are now replaced by the V1 re-design spec builds: the Add Course wizard and the new Session Management. See the table at the end of `LIVE-PORTAL-REFERENCE.md`.
+
 ## From the lecturer-flow spec (commits 52b9c59 → 144d2cf)
 
 1. **New-course setup checklist** (spec §1). Covered the "Complete setup for {course}" card (dashboard, later a collapsible item in Action Needed), 3 steps (outline, schedule a class, upload resources) with a progress bar, "New · Setup needed / n of 3 done / Next: …" on the Courses page, a setup card on the course page, "{course} is ready" with auto-dismiss, and the first-time per-course onboarding flow. *Commits 52b9c59, 680ddab, 5775109.*
@@ -38,3 +40,16 @@ The prototype was reset to mirror the live portal (lecturers.cubbes.app) exactly
 ## Live bugs noticed (not dropped, just flagged)
 - /analytics shows a "PROTOTYPE VIEW: Has data / No data yet" toggle and greets every lecturer as "Hi Samson!". The rebuilt prototype greets the signed-in lecturer by name and has no toggle.
 - The live department course list has duplicate records (two CSC 324s and two CSC 522s; "CSC320" and "CSC 320"; "CSC 120" and "CSC 120 .").
+
+## Teaching groups: simplified (9 Dec 2026)
+
+The first build of the spec's teaching-groups flow felt too heavy, so it was cut to a light version (list, one-field create/edit, one switch, one dropdown). Removed, to rebuild later if needed. The full version is in commit history just before this change.
+
+1. **Group workspace:** opening a group gave its own stats and 8 "Teach this group" tiles that defaulted new activities to that group.
+2. **Groups tab stat tiles** (Enrolled / Teaching groups / In a group / Not in a group).
+3. **Create several groups at once** with capacity per group.
+4. **Group details:** description, capacity, Active/Inactive status, group join code, several lecturers per group.
+5. **Group settings dialog:** 5 join methods (students pick / pick with approval / lecturer assigns / group code / institution) and "Lock group choice". Replaced by one switch.
+6. **Big "Who is this for?" card** (radio buttons + group checkboxes, several groups at once). Replaced by a single dropdown, one group or all students.
+7. **Teaching progress by group** in the syllabus tracker, the "All groups" selector there, and "covered for Groups A, B" on topics.
+8. **Group change requests** (student asks to transfer, lecturer approves). Lecturers now move students directly from the Students tab.
