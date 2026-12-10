@@ -138,7 +138,7 @@ These screens go beyond live. They come from Morenike's "V1 RE-DESIGN COURSE ENR
 | Area | Where in the prototype | What changed vs the spec designs |
 |---|---|---|
 | 1. Add Course | Courses → + Add Course (3-step wizard) | Duplicate-record check while typing; "existing class" check offers *request to join* or *create a separate class with a reason* |
-| 2. Courses list | Courses | Search + session / semester / status filters; cards show stats as number + label (Students · Lecturers · Groups when present · Classes held), no "You: role" line, progress aligned at the bottom |
+| 2. Courses list | Courses | Search + session / semester / status filters; cards match live: "👥 145 students · 🏛️ COMPUTER SCIENCES" then "🗓️ 13 attendance sessions", no "You: role" line, progress aligned at the bottom |
 | 3. Course header | Course page | Code + status chips, title, one meta line; Edit Course + "Class settings ▾" (Session management, Enrolment settings); stat row of four equal columns (ENROLLED · AVG ATTENDANCE with bar · TAUGHT with bar · GROUPS with "View groups →"); requests live only in the Requests tab (last tab, with a count). Overview: Course outline (one bar + one line, one status line per topic, subtopics fold, ⋯ menu) beside About this course (facts + lecturers) and Evaluation (empty state with Create). Groups appear only in the Groups tab; the tab shows an amber dot when a group has no lecturer or students aren't in a group |
 | 4. Edit Course | Course page → Edit Course | Splits the shared course record from this class; academic period locked |
 | 5. Enrolment settings | Course page → Enrolment Settings | Class code + link with copy/regenerate; institution-managed shown but disabled |
