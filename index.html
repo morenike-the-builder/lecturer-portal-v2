@@ -266,11 +266,11 @@ if(!customElements.get("iconify-icon"))customElements.define("iconify-icon",Loca
     #settingsLayout{grid-template-columns:220px minmax(0,1fr)}.ann-layout{grid-template-columns:minmax(0,2fr) minmax(240px,1fr)}#app select{max-width:100%}
     @media(max-width:900px){#settingsLayout,.ann-layout{grid-template-columns:minmax(0,1fr)}}
     .sc-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:560px){.sc-grid3{grid-template-columns:1fr}}.sc-label{font-size:13px;font-weight:800;margin:0 0 8px}.sc-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sc-mode{position:relative;display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;margin:0;font-weight:400}.sc-mode input{position:absolute;opacity:0;pointer-events:none}.sc-mode strong{display:block;font-size:15px}.sc-mode .small{display:block;margin-top:2px}.sc-ico{width:34px;height:34px;border-radius:10px;background:#f1f5f9;display:grid;place-items:center;flex:0 0 auto}.sc-mode:has(input:checked){border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px rgba(37,99,235,.10)}.sc-mode:has(input:focus-visible){outline:2px solid var(--brand);outline-offset:2px}@media(max-width:560px){.sc-modes{grid-template-columns:1fr}}.sc-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1f5f9;border-radius:14px;padding:4px}.sc-seg label,.sc-pills label{margin:0;cursor:pointer;font-weight:800}.sc-seg input,.sc-pills input{position:absolute;opacity:0;pointer-events:none}.sc-seg span{display:block;text-align:center;padding:10px;border-radius:11px;font-size:14px;color:var(--muted)}.sc-seg input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(15,23,42,.10)}.sc-pills{display:flex;gap:8px;flex-wrap:wrap}.sc-pills span{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px}.sc-pills input:checked+span{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}.sc-seg input:focus-visible+span,.sc-pills input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1;display:inline-block}.dot.ok{background:var(--green)}.sc-inline{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}.sc-more{margin-top:16px;border:1px solid var(--line);border-radius:14px}.sc-more summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font-size:13px;color:var(--text)}.sc-more summary::-webkit-details-marker{display:none}.sc-more[open] summary .linkbtn{visibility:hidden}.sc-more-body{border-top:1px solid var(--line);padding:14px}.sc-rec{display:flex;gap:12px;align-items:flex-start;margin-top:16px}.sc-switch{position:relative;display:inline-block;width:40px;height:24px;flex:0 0 auto;margin:0}.sc-switch input{opacity:0;width:0;height:0}.sc-track{position:absolute;inset:0;background:#cbd5e1;border-radius:999px;transition:.15s;cursor:pointer}.sc-track::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}.sc-switch input:checked+.sc-track{background:var(--brand)}.sc-switch input:checked+.sc-track::after{transform:translateX(16px)}.sc-switch input:disabled+.sc-track{opacity:.45;cursor:not-allowed}.sc-switch input:focus-visible+.sc-track{outline:2px solid var(--brand);outline-offset:2px}.sc-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}#scStartBtn:disabled{opacity:.45;cursor:not-allowed}
-    .oc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.oc-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;cursor:pointer}.oc-stat.on{border-color:var(--brand);background:var(--brand-soft)}.oc-stat b{display:block;font-size:24px}.oc-stat span{font-size:13px;color:var(--muted);font-weight:700}
+    
     .oc-filters{grid-template-columns:1.4fr repeat(3,minmax(140px,.6fr))}
     .st-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}.st-Active{background:var(--green-soft);color:var(--green)}.st-Upcoming{background:#dbeafe;color:var(--brand)}.st-Closing{background:var(--amber-soft);color:#b45309}.st-Archived{background:#f1f5f9;color:#475569}.st-Draft{background:#f1f5f9;color:#475569;border:1px dashed #cbd5e1}
     .oc-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:14px;margin-bottom:14px}
-    @media(max-width:820px){.oc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.oc-filters{grid-template-columns:1fr 1fr}}
+    @media(max-width:820px){.oc-filters{grid-template-columns:1fr 1fr}}
     .ac-steps{display:flex;align-items:center;gap:12px;margin-bottom:18px}.ac-bar{flex:1;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden}.ac-bar span{display:block;height:100%;background:var(--brand);transition:.2s}
     .ac-review{background:var(--brand-soft);border-radius:14px;padding:14px 16px}.ac-review .title{font-weight:850;margin:2px 0}
     .ac-note{background:#f8fafc;border-radius:10px;padding:10px 12px;margin:14px 0 0}.ac-h{margin:18px 0 10px;font-size:15px}
@@ -348,6 +348,8 @@ if(!customElements.get("iconify-icon"))customElements.define("iconify-icon",Loca
     .cd-desc{margin:0 0 14px;line-height:1.55}.cd-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:13px}.cd-facts span{display:block;color:var(--muted)}.cd-facts b{color:var(--ink)}.cd-lects{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
     .g-nolect{border:0;background:var(--amber-soft);color:#92400e;font:inherit;font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px;cursor:pointer}
     @media(max-width:700px){.cd-stats{flex-wrap:nowrap}.cd-stats>div,.cd-stat-link{padding:0 10px;min-width:0}.cd-stats b{font-size:18px}.cd-stats span{font-size:12px;white-space:nowrap}.cd-stats .cd-req{flex:0 0 100%}.cd-req{margin-left:0;width:100%;justify-content:center}.cd-stats{flex-wrap:wrap}.cd-stats>div:nth-child(-n+3),.cd-stat-link{flex:0 0 auto}}
+    .ec-plabel{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.ec-locked{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--muted)}.ec-pfield{background:#f8fafc;color:var(--ink);font-weight:700;cursor:default}
+    .ec-pacts{margin-top:10px;border:1px solid var(--line);border-radius:12px}.ec-pacts>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;font-size:14px;color:var(--text)}.ec-pacts>div+div{border-top:1px solid var(--line)}.sm-btn{padding:7px 12px;font-size:13px;border-radius:10px;white-space:nowrap}
   </style>
 </head>
 <body>
@@ -455,7 +457,7 @@ if(!customElements.get("iconify-icon"))customElements.define("iconify-icon",Loca
 
         <section class="page" id="courses">
           <div class="welcome"><div><h2>My Courses</h2><p>Every class you teach, by academic period. Active classes are open for teaching; upcoming ones are being prepared.</p></div><button class="btn" onclick="openAddCourse()" type="button">+ Add Course</button></div>
-          <div class="oc-stats" id="ocStats"></div>
+          
           <div class="filters oc-filters"><input id="ocSearch" placeholder="Search by course title or code" oninput="renderCourses()"><select id="ocSession" onchange="renderCourses()" aria-label="Academic session"><option value="">All sessions</option><option>2026/2027</option><option>2025/2026</option><option>2024/2025</option></select><select id="ocSem" onchange="renderCourses()" aria-label="Semester"><option value="">All semesters</option><option>1st Semester</option><option>2nd Semester</option></select><select id="ocStatus" onchange="renderCourses()" aria-label="Status"><option value="">All statuses</option><option>Active</option><option>Upcoming</option><option>Closing</option><option>Archived</option><option>Draft</option></select></div>
           <div class="course-grid" id="ocGrid"></div>
           <p class="small" id="ocEmpty" style="display:none;text-align:center;padding:30px">No classes match these filters.</p>
@@ -984,13 +986,19 @@ if(!customElements.get("iconify-icon"))customElements.define("iconify-icon",Loca
       <div class="form-row" style="margin-top:14px"><label for="ecDesc">Course Description</label><textarea id="ecDesc">Core concepts in operating systems, process management, memory, filesystems, scheduling, and synchronization.</textarea></div>
     </div>
     <div class="ec-sec">
-      <h4 class="ac-h" style="margin-top:0">This class · 2025/2026 · 1st Semester</h4>
-      <div class="ec-lock"><span>🔒</span><div><strong>Academic period is locked</strong><div class="small">145 students and 13 attendance sessions belong to this class. To teach CSC 401 in another period, start a new session. <button class="linkbtn" style="font-size:13px" type="button" data-toast="Correction request sent to Nova support with an audit record">Request a correction</button></div></div></div>
+      <h4 class="ac-h" style="margin-top:0">This class</h4>
+      <div class="form-row" style="margin-bottom:0">
+        <div class="ec-plabel"><label for="ecPeriod" style="margin:0">Academic period</label><span class="ec-locked" id="ecPeriodHelp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Locked: students and attendance are recorded</span></div>
+        <input id="ecPeriod" class="ec-pfield" value="2025/2026 · 1st Semester" readonly aria-describedby="ecPeriodHelp">
+        <div class="ec-pacts">
+          <div><span>Teaching it again next session?</span><button class="ghost sm-btn" type="button" onclick="openModal('sessionMgmtModal');smView('new')">Start new session</button></div>
+          <div><span>Period set up wrong?</span><button class="ghost sm-btn" type="button" onclick="showToastKeep('Correction request sent. You\'ll be notified when the period is fixed.')">Request correction</button></div>
+        </div>
+      </div>
       <div class="form-grid" style="margin-top:14px">
         <div><label for="ecLevel">Eligible level</label><select id="ecLevel"><option>300</option><option selected>400</option><option>500</option></select></div>
         <div><label for="ecRisk">At Risk Threshold (%)</label><input id="ecRisk" type="number" min="0" max="100" value="70"><div class="small" style="margin-top:6px">Changing it updates risk flags. Attendance records don't change.</div></div>
       </div>
-      <div class="ec-links"><button class="linkbtn" type="button" onclick="openModal('enrolModal')">Enrolment settings →</button><button class="linkbtn" type="button" onclick="openModal('teamModal')">Teaching team →</button><button class="linkbtn" type="button" onclick="closeModals();openCourseTab('groups')">Teaching groups →</button></div>
     </div>
     <div style="display:flex;gap:10px;margin-top:18px"><button class="btn" data-toast="Course updated" type="button">Save Changes</button><button class="ghost" data-close-modal type="button">Cancel</button></div>
   </div></div>
@@ -3061,8 +3069,7 @@ What would you like to look at?`;
     function renderCourses(){
       const grid=one('#ocGrid'); if(!grid) return;
       const q=(one('#ocSearch')?.value||'').toLowerCase(), se=one('#ocSession')?.value||'', sm=one('#ocSem')?.value||'', st=one('#ocStatus')?.value||'';
-      const counts={Active:0,Upcoming:0,Closing:0,Archived:0}; OFFERINGS.forEach(o=>{ if(counts[o.status]!==undefined) counts[o.status]++; });
-      one('#ocStats').innerHTML=Object.entries(counts).map(([k,v])=>`<button type="button" class="oc-stat ${st===k?'on':''}" onclick="one('#ocStatus').value=one('#ocStatus').value==='${k}'?'':'${k}';renderCourses()"><b>${v}</b><span>${k}</span></button>`).join('');
+      
       const list=OFFERINGS.filter(o=>(!q||(o.code+' '+o.title).toLowerCase().includes(q))&&(!se||o.session===se)&&(!sm||o.sem===sm)&&(!st||o.status===st));
       one('#ocEmpty').style.display=list.length?'none':'block';
       grid.innerHTML=list.map(o=>`<article class="course-card oc-card" style="cursor:pointer;${o.status==='Archived'?'background:#f8fafc':''}" onclick="openOffering('${o.id}')">
